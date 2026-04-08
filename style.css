@@ -1,0 +1,162 @@
+/* Reset basico no layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* corpo do site */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    padding: 20px;
+    color: #333;
+}
+
+/* Posicao do titulo */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* desing formulario */
+form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* inputs */
+form input {
+    flex: 1 1 200px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    transition: 0.2s;
+}
+
+/*Cor das barras dos inputs superiores*/
+
+form input:focus {
+    border-color: #007bff;
+    outline: none;
+
+    transition: 1.5s;
+}
+
+/* desing do botao */
+form button {
+    padding: 10px 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    /*Tempo pra o botao trocar de cor*/
+    transition: 0.75s;
+}
+
+form button:hover {
+    background: #0056b3;
+}
+
+/* barra de pesquisa */
+.pesquisar {
+    margin-bottom: 20px;
+}
+
+.pesquisar input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* tabela dos produtos */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* cabecalho do site */
+th {
+    background: #007bff;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+.low-stock {
+    background: #ffe5e5 !important;
+}
+
+/* botoes da tabela */
+td button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+/* editar as tabelas */
+td button:first-child {
+    background: #28a745;
+    color: white;
+}
+
+td button:first-child:hover {
+    background: #1e7e34;
+}
+
+/* botao excluir produto na tabela */
+td button:last-child {
+    background: #dc3545;
+    color: white;
+}
+
+td button:last-child:hover {
+    background: #a71d2a;
+}
+
+/* mensagem */
+.message {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* mensagem de sucesso */
+.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* mensagem de erro */
+.error {
+    background: #f8d7da;
+    color: #721c24;
+}
