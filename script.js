@@ -5,42 +5,45 @@ const lista = document.getElementById("productList");
 const messageDiv = document.getElementById("message");
 const inputPesquisa = document.getElementById("pesquisar");
 
-form.addEventListener("submit", function(e) {
+async function carregarProdutos() {
+    const res = await fetch("php/listar.php");
+    produtos = await res.json();
+    render();
+}
+
+form.addEventListener("submit", async function(e) {
     e.preventDefault();
 
     const codigo = document.getElementById("codigo").value;
     const nome = document.getElementById("nome").value.trim();
     const descricao = document.getElementById("descricao").value.trim();
-    const preco = parseFloat(document.getElementById("preco").value);
-    const quantidade = parseInt(document.getElementById("quantidade").value);
+    const preco = document.getElementById("preco").value;
+    const quantidade = document.getElementById("quantidade").value;
 
-    if (!nome || !descricao || isNaN(preco) || preco <= 0 || isNaN(quantidade) || quantidade < 0) {
+    if (!nome || !descricao || preco <= 0 || quantidade < 0) {
         showMessage("Dados inválidos!", "error");
         return;
     }
 
-    if (codigo) {
-        const produto = produtos.find(p => p.codigo == codigo);
-        if (produto) {
-            produto.nome = nome;
-            produto.descricao = descricao;
-            produto.preco = preco;
-            produto.quantidade = quantidade;
-            showMessage("Produto atualizado com sucesso!", "success");
-        }
-    } else {
-        produtos.push({
-            codigo: Date.now(),
-            nome,
-            descricao,
-            preco,
-            quantidade
-        });
-        showMessage("Produto cadastrado!", "success");
-    }
+    const dados = new URLSearchParams({
+        codigo,
+        nome,
+        descricao,
+        preco,
+        quantidade
+    });
+
+    const url = codigo ? "php/editar.php" : "php/salvar.php";
+
+    await fetch(url, {
+        method: "POST",
+        body: dados
+    });
+
+    showMessage("Salvo com sucesso!", "success");
 
     form.reset();
-    render();
+    carregarProdutos();
 });
 
 function render() {
@@ -58,21 +61,19 @@ function render() {
                 tr.classList.add("low-stock");
             }
 
-            // Criando células
             tr.innerHTML = `
                 <td>${produto.codigo}</td>
                 <td>${produto.nome}</td>
                 <td>${produto.descricao}</td>
-                <td>R$ ${produto.preco.toFixed(2)}</td>
+                <td>R$ ${parseFloat(produto.preco).toFixed(2)}</td>
                 <td>${produto.quantidade}</td>
             `;
 
-            // AÇÕES
             const tdAcoes = document.createElement("td");
 
             const btnEditar = document.createElement("button");
             btnEditar.textContent = "Editar";
-            btnEditar.addEventListener("click", () => editar(produto.codigo));
+            btnEditar.addEventListener("click", () => editar(produto));
 
             const btnExcluir = document.createElement("button");
             btnExcluir.textContent = "Excluir";
@@ -82,16 +83,11 @@ function render() {
             tdAcoes.appendChild(btnExcluir);
 
             tr.appendChild(tdAcoes);
-
             lista.appendChild(tr);
         });
 }
 
-function editar(codigo) {
-    const produto = produtos.find(p => p.codigo == codigo);
-
-    if (!produto) return;
-
+function editar(produto) {
     document.getElementById("codigo").value = produto.codigo;
     document.getElementById("nome").value = produto.nome;
     document.getElementById("descricao").value = produto.descricao;
@@ -99,12 +95,16 @@ function editar(codigo) {
     document.getElementById("quantidade").value = produto.quantidade;
 }
 
-function remover(codigo) {
+async function remover(codigo) {
     if (!confirm("Tem certeza que deseja excluir?")) return;
 
-    produtos = produtos.filter(p => p.codigo != codigo);
+    await fetch("php/excluir.php", {
+        method: "POST",
+        body: new URLSearchParams({ codigo })
+    });
+
     showMessage("Produto removido!", "success");
-    render();
+    carregarProdutos();
 }
 
 function showMessage(texto, tipo) {
@@ -114,4 +114,4 @@ function showMessage(texto, tipo) {
 
 inputPesquisa.addEventListener("input", render);
 
-render();
+carregarProdutos();
